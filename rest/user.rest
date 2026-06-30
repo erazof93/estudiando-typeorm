@@ -1,0 +1,43 @@
+### red interta de ubuntu (estamos usando el proyecto dentro de ubuntu) 172.23.127.6
+@baseURL = http://172.23.127.6:3000
+
+
+
+
+### LISTA USUARIOS
+GET {{baseURL}}/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMDA4NjVhMS02ZGY5LTRhMmItYTRiMi1iNWQ1MDU4YjJlMDciLCJlbWFpbCI6InBydWViYTNAZ21haWwuY29tIiwiaWF0IjoxNzgyMDA1Mjk2LCJleHAiOjE3ODIwMDUzNTZ9.ktvIgSw16Yf35OAebpmdcF0717QTT9Gd6ZmacVVr_os
+
+### listar por id
+GET {{baseURL}}/users/85292dfb-3f88-476d-a892-c92da7a4fdf5
+
+### CREAR USUARIO
+POST {{baseURL}}/users
+Content-Type: application/json
+
+{
+    "name": "prueba3",
+    "email": "prueba3@gmail.com",
+    "password": "prueba3"
+} 
+
+### MODIFICAR USUARIO
+PATCH {{baseURL}}/users/85292dfb-3f88-476d-a892-c92da7a4fdf5
+Content-Type: application/json
+
+{
+    "name": "brayan erazo"
+}
+
+### eliminar usuario
+DELETE  {{baseURL}}/users/00000000-0000-0000-0000-000000000000
+
+
+### login
+POST {{baseURL}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "prueba3@gmail.com",
+    "password": "prueba3"
+}
